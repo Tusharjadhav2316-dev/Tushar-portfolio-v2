@@ -30,7 +30,7 @@ export const PROFILE: ProfileData = {
   email: "tushar.jadhav2316@gmail.com",
   hasPortrait: true,
   portraitUrl: "/images/portrait.jpg",
-  hasResume: false,
+  hasResume: true,
   resumeUrl: "/resume/Tushar_Jadhav_Resume.pdf",
   aboutParagraphs: [
     "I am a B.Tech Computer Science and Engineering student at Nutan College of Engineering & Research, Pune, focused on building practical software products at the intersection of full-stack development and AI.",

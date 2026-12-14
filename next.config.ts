@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [
+      {
+        source: "/resume/Tushar_Jadhav_Resume.pdf",
+        destination: "/resume/Tushar_Resume_2027.pdf",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

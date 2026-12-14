@@ -2,22 +2,27 @@ import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
 import { PageContainer } from "@/components/layout/page-container";
 import { BLUR_FADE_DELAY, BlurFade } from "@/components/magicui/blur-fade";
 import { HeroPortrait3D } from "@/components/sections/hero-portrait-3d";
-import { GMAIL_COMPOSE_URL, PROFILE, SOCIAL_LINKS } from "@/data/portfolio-data";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio-data";
+import { ArrowRight, FileText, MapPin } from "lucide-react";
 import fs from "node:fs";
 import path from "node:path";
 
-function hasVerifiedResumeFile(): boolean {
+function hasVerifiedResumeFile(resumeUrl?: string): boolean {
+  if (!PROFILE.hasResume || !resumeUrl) return false;
   try {
-    const resumePath = path.join(process.cwd(), "public", "resume", "Tushar_Jadhav_Resume.pdf");
-    return fs.existsSync(resumePath) && fs.statSync(resumePath).size > 0;
+    const relativePath = resumeUrl.replace(/^\//, "");
+    const directPath = path.join(process.cwd(), "public", relativePath);
+    if (fs.existsSync(directPath) && fs.statSync(directPath).size > 0) return true;
+    const rewrittenPath = path.join(process.cwd(), "public", "resume", "Tushar_Resume_2027.pdf");
+    return fs.existsSync(rewrittenPath) && fs.statSync(rewrittenPath).size > 0;
   } catch {
     return false;
   }
 }
 
 export function HeroSection() {
-  const resumeAvailable = hasVerifiedResumeFile();
+  const resumeUrl = PROFILE.resumeUrl;
+  const resumeAvailable = hasVerifiedResumeFile(resumeUrl);
 
   return (
     <section
@@ -164,36 +169,34 @@ export function HeroSection() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
-                {/* Contact CTA — opens Gmail compose directly */}
-                <a
-                  href={GMAIL_COMPOSE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Contact Me via Gmail — opens compose window in new tab"
-                  className="btn-secondary-token inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium"
-                >
-                  <Mail
-                    className="h-4 w-4"
-                    aria-hidden="true"
-                    style={{ color: "var(--color-accent)" }}
-                  />
-                  Contact Me
-                </a>
-
-                {/* Resume download — only rendered when actual PDF exists in public/resume/ */}
-                {resumeAvailable && PROFILE.resumeUrl && (
+                {/* Resume CTA — opens resume PDF directly in new browser tab */}
+                {resumeAvailable && resumeUrl && (
                   <a
-                    href={PROFILE.resumeUrl}
-                    download="Tushar_Jadhav_Resume.pdf"
-                    aria-label="Download Tushar Jadhav Resume PDF"
-                    className="btn-secondary-token inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-medium"
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Resume — opens PDF in a new browser tab"
+                    className="btn-secondary-token group inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-[10px] px-4 py-2 text-left"
                   >
-                    <Download
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                      style={{ color: "var(--color-accent)" }}
-                    />
-                    Download Resume
+                    <span
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform duration-200 group-hover:scale-105"
+                      style={{
+                        backgroundColor: "var(--color-accent-muted)",
+                        border: "1px solid var(--color-accent-border)",
+                        color: "var(--color-accent)",
+                      }}
+                    >
+                      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-sm font-semibold">View Resume</span>
+                      <span
+                        className="text-[11px] font-normal"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        View my experience &amp; skills
+                      </span>
+                    </span>
                   </a>
                 )}
 
