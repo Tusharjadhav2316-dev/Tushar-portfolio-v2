@@ -94,7 +94,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", gap: "14px" }}>
-          {["HireLens AI", "AirSense", "Swastik", "AI Auto Inspection", "Diagravix AI"].map(
+          {["HireLens AI", "Swastik", "AI Auto Inspection", "AirSense", "Diagravix AI", "Eventra"].map(
             (item) => (
               <div
                 key={item}

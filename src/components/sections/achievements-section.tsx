@@ -1,21 +1,18 @@
-import React from "react";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Award, Star, Users } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { BLUR_FADE_DELAY, BlurFade } from "@/components/magicui/blur-fade";
 import { Badge } from "@/components/ui/badge";
+import { Tilt3DCard } from "@/components/ui/tilt-3d-card";
 import { ACHIEVEMENTS } from "@/data/portfolio-data";
 import type { AchievementItem } from "@/types/portfolio";
+import { ArrowRight, ArrowUpRight, Award, Star, Users } from "lucide-react";
+import Link from "next/link";
 
-function renderAchievementIcon(type: AchievementItem["type"]) {
-  switch (type) {
-    case "competition":
-      return <Award className="h-5 w-5 text-[#F59E0B]" aria-hidden="true" />;
-    case "participation":
-      return <Star className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />;
-    case "coordination":
-      return <Users className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />;
-  }
+function AchievementIcon({ type }: { type: AchievementItem["type"] }) {
+  if (type === "competition")
+    return <Award className="h-5 w-5" aria-hidden="true" style={{ color: "#F59E0B" }} />;
+  if (type === "coordination")
+    return <Users className="h-5 w-5" aria-hidden="true" style={{ color: "var(--color-accent)" }} />;
+  return <Star className="h-5 w-5" aria-hidden="true" style={{ color: "var(--color-accent)" }} />;
 }
 
 export function AchievementsSection() {
@@ -24,10 +21,16 @@ export function AchievementsSection() {
       <PageContainer size="lg">
         <BlurFade delay={BLUR_FADE_DELAY * 0}>
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#60A5FA]">
+            <p
+              className="font-mono text-xs uppercase tracking-[0.16em]"
+              style={{ color: "var(--color-accent)" }}
+            >
               Achievements &amp; Leadership
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+            <h2
+              className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+              style={{ color: "var(--color-text-primary)" }}
+            >
               Competitions, hackathons &amp; community work
             </h2>
           </div>
@@ -38,47 +41,60 @@ export function AchievementsSection() {
             <BlurFade
               key={item.id}
               delay={BLUR_FADE_DELAY * (1 + index * 0.75)}
-              className={
-                index === 0 ? "md:col-span-2" : "col-span-1"
-              }
+              className={index === 0 ? "md:col-span-2" : "col-span-1"}
             >
-              <article className="flex h-full flex-col justify-between rounded-[14px] border border-white/[0.08] bg-[#111827] p-6 transition-all duration-200 hover:border-[#3B82F6]/30 hover:shadow-[0_0_0_1px_rgba(59,130,246,0.2),0_8px_24px_rgba(0,0,0,0.4)]">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-[#0A0F1E]">
-                        {renderAchievementIcon(item.type)}
-                      </span>
-                      <Badge
-                        variant={
-                          item.type === "competition" ? "team" : "accent"
-                        }
-                      >
+              <Tilt3DCard maxTilt={3.5} className="h-full rounded-[14px]">
+                <article
+                  className="card-surface card-surface-hover flex h-full flex-col justify-between rounded-[14px] p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="icon-tile-3d flex h-10 w-10 items-center justify-center rounded-xl">
+                          <AchievementIcon type={item.type} />
+                        </span>
+                      <Badge variant={item.type === "competition" ? "team" : "accent"}>
                         {item.badge}
                       </Badge>
                     </div>
-                    <span className="font-mono text-xs text-[#64748B]">
+                    <span
+                      className="font-mono text-xs"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
                       {item.date}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-semibold text-[#F8FAFC] sm:text-xl">
+                  <h3
+                    className="mt-4 text-lg font-semibold sm:text-xl"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-[#60A5FA]">
+                  <p
+                    className="mt-1 text-xs font-medium"
+                    style={{ color: "var(--color-accent)" }}
+                  >
                     {item.organization}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                  <p
+                    className="mt-3 text-[15px] leading-[1.68] sm:text-base"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
                     {item.description}
                   </p>
                 </div>
 
                 {(item.linkedProjectSlug || item.externalUrl) && (
-                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-4 text-xs font-medium">
+                  <div
+                    className="mt-5 flex flex-wrap items-center gap-4 pt-4 text-xs font-medium"
+                    style={{ borderTop: "1px solid var(--color-border)" }}
+                  >
                     {item.linkedProjectSlug && (
                       <Link
                         href={`/projects/${item.linkedProjectSlug}`}
-                        className="inline-flex items-center gap-1 text-[#60A5FA] transition-colors hover:text-[#93C5FD]"
+                        className="inline-flex items-center gap-1 transition-colors"
+                        style={{ color: "var(--color-accent)" }}
                       >
                         View Project Case Study
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -89,7 +105,8 @@ export function AchievementsSection() {
                         href={item.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                        className="inline-flex items-center gap-1 transition-colors"
+                        style={{ color: "var(--color-text-secondary)" }}
                       >
                         Event Reference
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,7 +114,8 @@ export function AchievementsSection() {
                     )}
                   </div>
                 )}
-              </article>
+                </article>
+              </Tilt3DCard>
             </BlurFade>
           ))}
         </div>

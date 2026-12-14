@@ -1,100 +1,211 @@
-import React from "react";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons/brand-icons";
 import { PageContainer } from "@/components/layout/page-container";
 import { BLUR_FADE_DELAY, BlurFade } from "@/components/magicui/blur-fade";
-import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio-data";
+import { HeroPortrait3D } from "@/components/sections/hero-portrait-3d";
+import { GMAIL_COMPOSE_URL, PROFILE, SOCIAL_LINKS } from "@/data/portfolio-data";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import fs from "node:fs";
+import path from "node:path";
+
+function hasVerifiedResumeFile(): boolean {
+  try {
+    const resumePath = path.join(process.cwd(), "public", "resume", "Tushar_Jadhav_Resume.pdf");
+    return fs.existsSync(resumePath) && fs.statSync(resumePath).size > 0;
+  } catch {
+    return false;
+  }
+}
 
 export function HeroSection() {
+  const resumeAvailable = hasVerifiedResumeFile();
+
   return (
     <section
       id="hero"
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden py-14 sm:py-20 lg:py-24"
     >
+      {/* 3D Perspective Grid & Ambient Glow Backdrop */}
+      <div className="hero-perspective-grid" aria-hidden="true">
+        <div className="hero-perspective-plane" />
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59, 130, 246, 0.09) 0%, transparent 72%)",
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[460px]"
+        style={{ background: "var(--hero-gradient)" }}
+      />
+
+      {/* Light-only 3D atmospheric glass objects */}
+      <div
+        aria-hidden="true"
+        className="light-only-3d animate-float-sphere-b glass-ring-3d pointer-events-none absolute left-[6%] top-20 hidden h-20 w-20 opacity-75 lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="light-only-3d animate-float-prism prism-glass-3d pointer-events-none absolute left-[42%] bottom-10 hidden h-9 w-9 opacity-80 lg:block"
       />
 
       <PageContainer size="lg" className="relative">
-        <div className="flex flex-col-reverse items-center gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
-          <div className="flex-1 text-center md:text-left">
+        <div className="flex flex-col-reverse items-center gap-10 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-14">
+          {/* Text column */}
+          <div className="relative flex-1 text-center md:text-left">
+            {/* Open 3D Spatial Atmosphere behind Left Column (Light theme only — zero boxes) */}
+            <div
+              aria-hidden="true"
+              className="light-only-3d pointer-events-none absolute -inset-x-6 -inset-y-4 -z-10 overflow-visible"
+            >
+              {/* Soft diffused cobalt + violet spatial studio aura behind typography */}
+              <div
+                className="absolute -left-6 top-2 h-64 w-80 rounded-full opacity-75 blur-2xl"
+                style={{
+                  background:
+                    "radial-gradient(circle at 42% 45%, rgba(185, 202, 255, 0.44) 0%, rgba(217, 197, 255, 0.24) 48%, transparent 74%)",
+                }}
+              />
+              {/* Tilted 3D translucent orbital glass torus flanking top-left */}
+              <div className="animate-float-sphere-b hero-spatial-ring-3d absolute -left-8 -top-3 hidden h-16 w-16 lg:block" />
+              {/* Faceted 3D glass crystal octahedron floating beside headline */}
+              <svg
+                viewBox="0 0 80 80"
+                className="animate-float-prism absolute right-2 top-3 hidden h-14 w-14 opacity-90 sm:block"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient id="crystal-a" x1="12" y1="8" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                    <stop offset="45%" stopColor="#B9CAFF" stopOpacity="0.72" />
+                    <stop offset="100%" stopColor="#873BFF" stopOpacity="0.78" />
+                  </linearGradient>
+                  <linearGradient id="crystal-b" x1="40" y1="6" x2="72" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#D9C5FF" stopOpacity="0.88" />
+                    <stop offset="100%" stopColor="#2457FF" stopOpacity="0.82" />
+                  </linearGradient>
+                </defs>
+                <polygon points="40,6 68,36 40,48 14,34" fill="url(#crystal-a)" stroke="rgba(255,255,255,0.9)" strokeWidth="1" />
+                <polygon points="40,48 68,36 40,74" fill="url(#crystal-b)" fillOpacity="0.85" stroke="rgba(255,255,255,0.7)" strokeWidth="0.8" />
+                <polygon points="40,48 14,34 40,74" fill="#2457FF" fillOpacity="0.32" stroke="rgba(255,255,255,0.65)" strokeWidth="0.8" />
+              </svg>
+              {/* Glossy cobalt-violet micro sphere floating gently bottom-right of text */}
+              <div className="animate-float-sphere-a sphere-violet-3d absolute bottom-12 right-12 hidden h-6 w-6 opacity-80 lg:block" />
+            </div>
+
             <BlurFade delay={BLUR_FADE_DELAY * 0} inView={false}>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#60A5FA] sm:text-sm">
+              <p
+                className="inline-flex items-center justify-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] sm:text-sm md:justify-start"
+                style={{ color: "var(--color-accent)" }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="light-only-3d inline-block h-[2px] w-6 rounded-full"
+                  style={{
+                    background: "linear-gradient(90deg, #2457FF 0%, #873BFF 100%)",
+                    boxShadow: "0 0 10px rgba(36, 87, 255, 0.45)",
+                  }}
+                />
                 Hi, I&apos;m
               </p>
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 1} yOffset={10} inView={false}>
-              <h1 className="mt-2 text-4xl font-bold tracking-[-0.03em] text-[#F8FAFC] sm:text-5xl lg:text-6xl">
+              <h1
+                className="hero-name-3d mt-2.5 text-[2.625rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[3.375rem] lg:text-[4rem]"
+                style={{ color: "var(--color-text-primary)" }}
+              >
                 {PROFILE.name}
               </h1>
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 2} inView={false}>
-              <p className="mt-3 text-lg font-semibold leading-snug text-[#60A5FA] sm:text-xl lg:text-2xl">
+              <p
+                className="hero-gradient-headline mt-3 text-xl font-semibold leading-snug sm:text-2xl lg:text-[1.625rem]"
+                style={{ color: "var(--color-accent)" }}
+              >
                 {PROFILE.headline}
               </p>
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 3} inView={false}>
-              <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#94A3B8] sm:text-base md:mx-0">
+              <p
+                className="mx-auto mt-4 max-w-xl text-base leading-[1.72] sm:text-[17px] lg:text-[18px] md:mx-0"
+                style={{ color: "var(--color-text-secondary)" }}
+              >
                 {PROFILE.shortIntro}
               </p>
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 4} inView={false}>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[#64748B] sm:text-sm md:justify-start">
-                <span className="inline-flex items-center gap-1.5 text-[#94A3B8]">
-                  <MapPin className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+              <div
+                className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm md:justify-start"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                <span
+                  className="inline-flex items-center gap-1.5 font-medium"
+                  style={{ color: "var(--color-text-secondary)" }}
+                >
+                  <MapPin
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                    style={{ color: "var(--color-accent)" }}
+                  />
                   {PROFILE.location}
                 </span>
-                <span aria-hidden="true" className="hidden sm:inline text-white/20">
-                  ·
-                </span>
+                <span aria-hidden="true" className="hidden sm:inline opacity-35">·</span>
                 <span>Expected Graduation: {PROFILE.expectedGraduation}</span>
               </div>
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 5} inView={false}>
               <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
+                {/* Primary CTA */}
                 <a
                   href="#projects"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-[#0A0F1E] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#60A5FA] hover:shadow-[0_0_18px_rgba(59,130,246,0.32)] active:translate-y-0"
+                  className="btn-primary-token inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium"
                 >
                   View Projects
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
+                {/* Contact CTA — opens Gmail compose directly */}
                 <a
-                  href="#contact"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/10 bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06]"
+                  href={GMAIL_COMPOSE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contact Me via Gmail — opens compose window in new tab"
+                  className="btn-secondary-token inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium"
                 >
-                  <Mail className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                  <Mail
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                    style={{ color: "var(--color-accent)" }}
+                  />
                   Contact Me
                 </a>
 
-                {PROFILE.hasResume && PROFILE.resumeUrl ? (
+                {/* Resume download — only rendered when actual PDF exists in public/resume/ */}
+                {resumeAvailable && PROFILE.resumeUrl && (
                   <a
                     href={PROFILE.resumeUrl}
-                    download
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] border border-white/10 px-4 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                    download="Tushar_Jadhav_Resume.pdf"
+                    aria-label="Download Tushar Jadhav Resume PDF"
+                    className="btn-secondary-token inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-medium"
                   >
+                    <Download
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                      style={{ color: "var(--color-accent)" }}
+                    />
                     Download Resume
                   </a>
-                ) : null}
+                )}
 
+                {/* Social icon buttons */}
                 <div className="flex items-center justify-center gap-2 sm:ml-1">
                   <a
                     href={SOCIAL_LINKS.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub profile — opens in new tab"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#3B82F6]/30 hover:text-[#F8FAFC]"
+                    className="btn-secondary-token inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-[10px]"
+                    style={{ color: "var(--color-text-secondary)" }}
                   >
                     <GitHubIcon className="h-[18px] w-[18px]" />
                   </a>
@@ -103,7 +214,8 @@ export function HeroSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn profile — opens in new tab"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#3B82F6]/30 hover:text-[#F8FAFC]"
+                    className="btn-secondary-token inline-flex min-h-[46px] min-w-[46px] items-center justify-center rounded-[10px]"
+                    style={{ color: "var(--color-text-secondary)" }}
                   >
                     <LinkedInIcon className="h-[18px] w-[18px]" />
                   </a>
@@ -112,25 +224,14 @@ export function HeroSection() {
             </BlurFade>
           </div>
 
+          {/* Interactive 3D Circular Portrait Stage */}
           <BlurFade delay={BLUR_FADE_DELAY * 2} inView={false}>
-            <div className="relative flex shrink-0 items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-[#3B82F6]/15 blur-2xl"
-              />
-              <div
-                role="img"
-                aria-label="Tushar Jadhav initials placeholder"
-                className="relative flex h-32 w-32 flex-col items-center justify-center rounded-full border border-[#3B82F6]/30 bg-gradient-to-br from-[#111827] via-[#0D1428] to-[#1D4ED8]/25 shadow-xl ring-4 ring-[#3B82F6]/15 sm:h-40 sm:w-40 lg:h-48 lg:w-48"
-              >
-                <span className="font-mono text-3xl font-bold tracking-tight text-[#60A5FA] sm:text-4xl lg:text-5xl">
-                  {PROFILE.initials}
-                </span>
-                <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
-                  CSE · &apos;27
-                </span>
-              </div>
-            </div>
+            <HeroPortrait3D
+              name={PROFILE.name}
+              initials={PROFILE.initials}
+              hasPortrait={PROFILE.hasPortrait}
+              portraitUrl={PROFILE.portraitUrl}
+            />
           </BlurFade>
         </div>
       </PageContainer>

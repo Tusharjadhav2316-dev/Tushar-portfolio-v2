@@ -1,9 +1,8 @@
-import React from "react";
-import { GraduationCap, MapPin } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { BLUR_FADE_DELAY, BlurFade } from "@/components/magicui/blur-fade";
-import { Badge } from "@/components/ui/badge";
+import { Tilt3DCard } from "@/components/ui/tilt-3d-card";
 import { EDUCATION } from "@/data/portfolio-data";
+import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
 
 export function EducationSection() {
   return (
@@ -11,61 +10,115 @@ export function EducationSection() {
       <PageContainer size="lg">
         <BlurFade delay={BLUR_FADE_DELAY * 0}>
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#60A5FA]">
+            <p
+              className="font-mono text-xs uppercase tracking-[0.16em]"
+              style={{ color: "var(--color-accent)" }}
+            >
               Education
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+            <h2
+              className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+              style={{ color: "var(--color-text-primary)" }}
+            >
               Academic background
             </h2>
           </div>
         </BlurFade>
 
         <BlurFade delay={BLUR_FADE_DELAY * 1}>
-          <article className="mt-8 rounded-[14px] border border-white/[0.08] bg-[#111827] p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-              <div className="flex items-start gap-4">
-                <div
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#60A5FA]"
-                >
-                  <GraduationCap className="h-6 w-6" />
+          <Tilt3DCard maxTilt={2.5} className="mt-10 rounded-[16px]">
+            <div className="card-surface rounded-[16px] p-6 sm:p-8">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+                {/* Academic crest icon */}
+                <div className="icon-tile-3d flex h-14 w-14 shrink-0 items-center justify-center rounded-xl">
+                  <GraduationCap
+                    className="h-7 w-7"
+                    aria-hidden="true"
+                    style={{ color: "var(--color-accent)" }}
+                  />
                 </div>
 
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-semibold text-[#F8FAFC] sm:text-xl">
+              {/* Content */}
+              <div className="flex-1">
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                  <div>
+                    <h3
+                      className="text-xl font-bold sm:text-2xl"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
                       {EDUCATION.degree}
                     </h3>
-                    <Badge variant="accent">{EDUCATION.status}</Badge>
+                    <p
+                      className="mt-1 text-base font-medium"
+                      style={{ color: "var(--color-accent)" }}
+                    >
+                      {EDUCATION.institution}
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[#94A3B8] sm:text-base">
-                    {EDUCATION.institution}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#64748B] sm:text-sm">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
-                      {EDUCATION.location}
+
+                  {/* Key academic metrics */}
+                  <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold"
+                      style={{
+                        border: "1px solid var(--color-accent-border)",
+                        backgroundColor: "var(--color-accent-muted)",
+                        color: "var(--color-accent)",
+                      }}
+                    >
+                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                      CGPA: {EDUCATION.cgpa}
                     </span>
-                    <span className="font-mono text-[#94A3B8]">
-                      {EDUCATION.period}
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-medium"
+                      style={{
+                        border: "1px solid var(--color-border)",
+                        backgroundColor: "var(--color-bg-secondary)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" style={{ color: "var(--color-accent)" }} />
+                      Expected: {EDUCATION.expectedGraduation}
                     </span>
                   </div>
                 </div>
+
+                <div
+                  className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                      style={{ color: "var(--color-accent)" }}
+                    />
+                    {EDUCATION.location}
+                  </span>
+                  <span aria-hidden="true" className="hidden sm:inline opacity-35">·</span>
+                  <span>{EDUCATION.period}</span>
+                </div>
+
+                <ul className="mt-5 space-y-2.5">
+                  {EDUCATION.highlights.map((h) => (
+                    <li
+                      key={h}
+                      className="flex items-start gap-2.5 text-[15px] leading-relaxed sm:text-base"
+                      style={{ color: "var(--color-text-secondary)" }}
+                    >
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                        aria-hidden="true"
+                        style={{ backgroundColor: "var(--color-accent)" }}
+                      />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-
-            <ul className="mt-6 space-y-2 border-t border-white/[0.06] pt-5 text-sm text-[#94A3B8]">
-              {EDUCATION.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-start gap-2.5">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]"
-                    aria-hidden="true"
-                  />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+            </div>
+          </Tilt3DCard>
         </BlurFade>
       </PageContainer>
     </section>

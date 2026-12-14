@@ -1,10 +1,12 @@
-import React from "react";
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { FloatingDock } from "@/components/dock/floating-dock";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio-data";
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import React from "react";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,6 +39,8 @@ export const metadata: Metadata = {
     "FastAPI",
     "Software Engineer",
     "Pune",
+    "Eventra",
+    "HireLens AI",
   ],
   openGraph: {
     type: "website",
@@ -52,17 +56,29 @@ export const metadata: Metadata = {
     description:
       "Full-Stack & AI Engineer building practical web applications, FastAPI backends, and agentic AI products.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
+
+// Inline script to apply theme before first paint — prevents flash
+const themeScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('tj-portfolio-theme');
+    var theme = stored === 'dark' ? 'dark' : 'light';
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    }
+  } catch(e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -85,19 +101,30 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[#0A0F1E] text-[#F8FAFC]">
+      <body className="flex min-h-full flex-col bg-[var(--color-bg-base)] text-[var(--color-text-primary)]">
+        {/* Anti-flash theme script — runs before React hydration */}
+        <Script
+          id="theme-script"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
+        
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-        <FloatingDock />
+        
+        <ThemeProvider>
+          <SiteHeader />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <FloatingDock />
+        </ThemeProvider>
       </body>
     </html>
   );

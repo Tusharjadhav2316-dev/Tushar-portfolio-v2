@@ -54,6 +54,12 @@ export interface ProjectCaseStudy {
   techStack: TechItem[];
   keyDecisions: ProjectDecision[];
   features: ProjectFeature[];
+  customerCapabilities?: string[];
+  adminCapabilities?: string[];
+  databaseSchemaSummary?: string[];
+  authSummary?: string[];
+  transactionSafetyNotes?: string[];
+  cancellationFlowNotes?: string[];
   testing?: string;
   challenges: ProjectChallenge[];
   results: string[];
@@ -88,6 +94,7 @@ export interface SkillGroup {
   category: string;
   evidenceLabel: string;
   skills: string[];
+  subgroups?: { label: string; items: string[] }[];
 }
 
 export interface ExperienceItem {
@@ -103,6 +110,7 @@ export interface ExperienceItem {
   stack: string[];
   badge: string;
   shortOrgCode: string;
+  repoUrl?: string;
 }
 
 export interface AchievementItem {
@@ -122,6 +130,7 @@ export interface EducationItem {
   institution: string;
   shortName: string;
   degree: string;
+  cgpa: string;
   period: string;
   expectedGraduation: string;
   location: string;
@@ -149,8 +158,6 @@ export type DockItemIconName =
   | "Mail"
   | "Github"
   | "Linkedin"
-  | "CodeChef"
-  | "HackerRank"
   | "Send";
 
 export interface DockItem {

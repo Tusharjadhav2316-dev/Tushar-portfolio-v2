@@ -37,11 +37,11 @@ export function BlurFade({
   children,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.32,
   delay = 0,
   yOffset = 6,
   inView = true,
-  inViewMargin = "-40px",
+  inViewMargin = "-10px",
   blur = "6px",
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement | null>(null);

@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDE and OS
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# internal planning & local helper scripts
+/portfolio-research/
+run-build.bat
+run-dev.bat

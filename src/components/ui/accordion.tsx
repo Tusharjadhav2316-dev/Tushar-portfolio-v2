@@ -1,22 +1,24 @@
 "use client";
 
-import * as React from "react";
+import { cn } from "@/lib/utils";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import * as React from "react";
 
 const Accordion = AccordionPrimitive.Root;
 
 const AccordionItem = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
->(({ className, ...props }, ref) => (
+>(({ className, style, ...props }, ref) => (
   <AccordionPrimitive.Item
     ref={ref}
-    className={cn(
-      "rounded-xl border border-white/[0.08] bg-[#111827] transition-colors duration-200 hover:border-white/[0.15]",
-      className
-    )}
+    className={cn("rounded-xl transition-colors duration-200", className)}
+    style={{
+      border: "1px solid var(--color-border)",
+      backgroundColor: "var(--color-bg-card)",
+      ...style,
+    }}
     {...props}
   />
 ));
@@ -37,8 +39,9 @@ const AccordionTrigger = React.forwardRef<
     >
       {children}
       <ChevronDown
-        className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform duration-200 group-data-[state=open]:rotate-180"
+        className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
         aria-hidden="true"
+        style={{ color: "var(--color-text-muted)" }}
       />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
@@ -51,15 +54,19 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className={cn(
-      "overflow-hidden text-sm text-[#94A3B8]",
-      className
-    )}
+    className={cn("overflow-hidden text-sm", className)}
+    style={{ color: "var(--color-text-secondary)" }}
     {...props}
   >
-    <div className="border-t border-white/[0.06] px-5 pb-5 pt-4">{children}</div>
+    <div
+      className="px-5 pb-5 pt-4"
+      style={{ borderTop: "1px solid var(--color-border)" }}
+    >
+      {children}
+    </div>
   </AccordionPrimitive.Content>
 ));
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };
+

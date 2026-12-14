@@ -3,43 +3,42 @@
 
 "use client";
 
-import React, { useMemo, useRef } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
-import {
-  Briefcase,
-  FolderOpen,
-  Home,
-  Mail,
-  Send,
-  User,
-} from "lucide-react";
-import { DOCK_ITEMS } from "@/data/portfolio-data";
-import type { DockItem, DockItemIconName } from "@/types/portfolio";
-import { useActiveSection } from "@/lib/use-active-section";
-import {
-  CodeChefIcon,
-  GitHubIcon,
-  HackerRankIcon,
-  LinkedInIcon,
+    GitHubIcon,
+    LinkedInIcon,
 } from "@/components/icons/brand-icons";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
+    Tooltip,
+    TooltipArrow,
+    TooltipContent,
+    TooltipProvider,
+    TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { DOCK_ITEMS } from "@/data/portfolio-data";
+import { useActiveSection } from "@/lib/use-active-section";
 import { cn } from "@/lib/utils";
+import type { DockItem, DockItemIconName } from "@/types/portfolio";
+import {
+    Briefcase,
+    FolderOpen,
+    Home,
+    Mail,
+    Send,
+    User,
+} from "lucide-react";
+import {
+    motion,
+    useMotionValue,
+    useReducedMotion,
+    useSpring,
+    useTransform,
+    type MotionValue,
+} from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useMemo, useRef } from "react";
 
 const BASE_SIZE = 40;
 const BASE_ICON_SIZE = 20;
@@ -50,26 +49,14 @@ const SPRING = { mass: 0.1, stiffness: 180, damping: 14 };
 
 function renderDockIcon(iconName: DockItemIconName, className?: string) {
   switch (iconName) {
-    case "Home":
-      return <Home className={className} aria-hidden="true" />;
-    case "User":
-      return <User className={className} aria-hidden="true" />;
-    case "FolderOpen":
-      return <FolderOpen className={className} aria-hidden="true" />;
-    case "Briefcase":
-      return <Briefcase className={className} aria-hidden="true" />;
-    case "Mail":
-      return <Mail className={className} aria-hidden="true" />;
-    case "Github":
-      return <GitHubIcon className={className} />;
-    case "Linkedin":
-      return <LinkedInIcon className={className} />;
-    case "CodeChef":
-      return <CodeChefIcon className={className} />;
-    case "HackerRank":
-      return <HackerRankIcon className={className} />;
-    case "Send":
-      return <Send className={className} aria-hidden="true" />;
+    case "Home":       return <Home className={className} aria-hidden="true" />;
+    case "User":       return <User className={className} aria-hidden="true" />;
+    case "FolderOpen": return <FolderOpen className={className} aria-hidden="true" />;
+    case "Briefcase":  return <Briefcase className={className} aria-hidden="true" />;
+    case "Mail":       return <Mail className={className} aria-hidden="true" />;
+    case "Github":     return <GitHubIcon className={className} />;
+    case "Linkedin":   return <LinkedInIcon className={className} />;
+    case "Send":       return <Send className={className} aria-hidden="true" />;
   }
 }
 
@@ -89,7 +76,6 @@ function DesktopDockIcon({
   reducedMotion,
 }: DesktopDockIconProps) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const router = useRouter();
 
   const distanceCalc = useTransform(mouseX, (val: number) => {
     if (reducedMotion) return Infinity;
@@ -98,33 +84,32 @@ function DesktopDockIcon({
   });
 
   const containerSize = useSpring(
-    useTransform(
-      distanceCalc,
-      [-DISTANCE, 0, DISTANCE],
-      [BASE_SIZE, MAGNIFICATION, BASE_SIZE]
-    ),
+    useTransform(distanceCalc, [-DISTANCE, 0, DISTANCE], [BASE_SIZE, MAGNIFICATION, BASE_SIZE]),
     SPRING
   );
-
   const iconSize = useSpring(
-    useTransform(
-      distanceCalc,
-      [-DISTANCE, 0, DISTANCE],
-      [BASE_ICON_SIZE, MAGNIFICATION * ICON_SIZE_RATIO, BASE_ICON_SIZE]
-    ),
+    useTransform(distanceCalc, [-DISTANCE, 0, DISTANCE], [BASE_ICON_SIZE, MAGNIFICATION * ICON_SIZE_RATIO, BASE_ICON_SIZE]),
     SPRING
   );
 
   const isExternal = item.href.startsWith("http");
-  const isMailto = item.href.startsWith("mailto:");
-  const ariaLabel = isExternal
-    ? `${item.label}${item.subtitle ? ` (${item.subtitle})` : ""} — opens in new tab`
-    : item.subtitle
-      ? `${item.label} — ${item.subtitle}`
-      : item.label;
+  const isMailto   = item.href.startsWith("mailto:");
+  const isGmail    = item.id === "email";
 
+  const ariaLabel = isGmail
+    ? "Send me an email via Gmail — opens in new tab"
+    : isExternal
+      ? `${item.label}${item.subtitle ? ` (${item.subtitle})` : ""} — opens in new tab`
+      : isMailto
+        ? "Send me an email"
+        : item.subtitle
+          ? `${item.label} — ${item.subtitle}`
+          : item.label;
+
+  // For mailto links we MUST use a plain <a> — not Next.js Link, not router.push
+  // Using motion.a directly ensures the href triggers the mail client correctly
   return (
-    <Tooltip delayDuration={reducedMotion ? 0 : 200}>
+    <Tooltip delayDuration={reducedMotion ? 0 : 180}>
       <TooltipTrigger asChild>
         <motion.a
           ref={ref}
@@ -133,12 +118,7 @@ function DesktopDockIcon({
           rel={isExternal ? "noopener noreferrer" : undefined}
           aria-label={ariaLabel}
           aria-current={isActive ? "page" : undefined}
-          onClick={(e) => {
-            if (!isExternal && !isMailto && resolvedHref.startsWith("/")) {
-              e.preventDefault();
-              router.push(resolvedHref);
-            }
-          }}
+          // No onClick intercept — let the browser handle mailto: and hash navigation natively
           style={
             reducedMotion
               ? { width: BASE_SIZE, height: BASE_SIZE }
@@ -147,8 +127,8 @@ function DesktopDockIcon({
           className={cn(
             "relative flex items-center justify-center rounded-full border transition-colors duration-150",
             isActive
-              ? "border-[#3B82F6]/40 bg-[#3B82F6]/15 text-[#F8FAFC]"
-              : "border-transparent text-[#94A3B8] hover:border-white/15 hover:bg-white/[0.08] hover:text-[#F8FAFC]"
+              ? "border-[var(--color-accent-border)] bg-[var(--color-accent-glow)] text-[var(--color-text-primary)]"
+              : "border-transparent text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-card)] hover:text-[var(--color-text-primary)]"
           )}
         >
           <motion.span
@@ -170,16 +150,21 @@ function DesktopDockIcon({
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 300, damping: 25 }
               }
-              className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#3B82F6]"
+              className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full"
+              style={{ backgroundColor: "var(--color-accent)" }}
               aria-hidden="true"
             />
           )}
         </motion.a>
       </TooltipTrigger>
       <TooltipContent side="top" sideOffset={10}>
-        <p className="font-medium text-[#F8FAFC]">{item.label}</p>
+        <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+          {item.label}
+        </p>
         {item.subtitle && (
-          <p className="mt-0.5 text-[11px] text-[#94A3B8]">{item.subtitle}</p>
+          <p className="mt-0.5 text-[11px]" style={{ color: "var(--color-text-muted)" }}>
+            {item.subtitle}
+          </p>
         )}
         <TooltipArrow />
       </TooltipContent>
@@ -205,28 +190,26 @@ export function FloatingDock() {
       ? "projects"
       : "";
 
-  const navItems = DOCK_ITEMS.filter((i) => i.type === "nav");
+  const navItems    = DOCK_ITEMS.filter((i) => i.type === "nav");
   const socialItems = DOCK_ITEMS.filter((i) => i.type === "social");
 
   const resolveHref = (item: DockItem) => {
-    if (item.type === "nav" && !isHomePage) {
-      return `/${item.href}`;
-    }
+    if (item.type === "nav" && !isHomePage) return `/${item.href}`;
     return item.href;
   };
 
   return (
     <TooltipProvider>
-      {/* Desktop & Tablet Floating macOS Dock */}
+      {/* ── Desktop & Tablet Floating Dock ── */}
       <nav
         aria-label="Site navigation and social links"
-        onMouseMove={(e) => {
-          if (!prefersReducedMotion) mouseX.set(e.clientX);
-        }}
+        onMouseMove={(e) => { if (!prefersReducedMotion) mouseX.set(e.clientX); }}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-end gap-1 rounded-[28px] border border-white/10 bg-[#0A0F1E]/80 px-3 py-2 backdrop-blur-2xl md:flex"
+        className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-end gap-1 rounded-[28px] px-3 py-2 backdrop-blur-2xl md:flex"
         style={{
           height: 56,
+          backgroundColor: "var(--glass-bg)",
+          border: "1px solid var(--glass-border)",
           boxShadow: "var(--shadow-dock)",
         }}
       >
@@ -243,7 +226,7 @@ export function FloatingDock() {
           ))}
         </div>
 
-        <Separator orientation="vertical" className="mx-1.5 self-center bg-white/10" />
+        <Separator orientation="vertical" className="mx-1.5 self-center" style={{ backgroundColor: "var(--color-border)", height: 24 }} />
 
         <div className="flex items-end gap-1">
           {socialItems.map((item) => (
@@ -257,20 +240,29 @@ export function FloatingDock() {
             />
           ))}
         </div>
+
+        <Separator orientation="vertical" className="mx-1.5 self-center" style={{ backgroundColor: "var(--color-border)", height: 24 }} />
+
+        {/* Theme toggle in dock */}
+        <div className="flex items-center justify-center" style={{ width: BASE_SIZE, height: BASE_SIZE }}>
+          <ThemeToggle size="sm" />
+        </div>
       </nav>
 
-      {/* Mobile Compact Touch Dock */}
+      {/* ── Mobile Bottom Bar ── */}
       <nav
         aria-label="Mobile site navigation and social links"
-        className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-[#0A0F1E]/95 px-2 pt-1.5 backdrop-blur-md md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 backdrop-blur-md md:hidden"
         style={{
+          borderTop: "1px solid var(--color-border)",
+          backgroundColor: "var(--glass-bg)",
           paddingBottom: "max(6px, env(safe-area-inset-bottom))",
         }}
       >
-        <div className="no-scrollbar mx-auto flex max-w-md items-center justify-start gap-1 overflow-x-auto px-1 sm:justify-center">
+        <div className="no-scrollbar mx-auto flex max-w-md items-center justify-start gap-1 overflow-x-auto px-2 pt-1.5 sm:justify-center">
           {navItems.map((item) => {
             const active = activeSection === item.id;
-            const href = resolveHref(item);
+            const href   = resolveHref(item);
             return (
               <Link
                 key={item.id}
@@ -279,15 +271,18 @@ export function FloatingDock() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl transition-colors",
-                  active
-                    ? "bg-[#3B82F6]/15 text-[#F8FAFC]"
-                    : "text-[#94A3B8] active:bg-white/10 active:text-[#F8FAFC]"
                 )}
+                style={
+                  active
+                    ? { backgroundColor: "var(--color-accent-glow)", color: "var(--color-text-primary)" }
+                    : { color: "var(--color-text-muted)" }
+                }
               >
                 {renderDockIcon(item.icon, "h-[18px] w-[18px]")}
                 {active && (
                   <span
-                    className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#3B82F6]"
+                    className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full"
+                    style={{ backgroundColor: "var(--color-accent)" }}
                     aria-hidden="true"
                   />
                 )}
@@ -295,10 +290,11 @@ export function FloatingDock() {
             );
           })}
 
-          <Separator orientation="vertical" className="mx-1 h-5 shrink-0 bg-white/10" />
+          <Separator orientation="vertical" className="mx-1 h-5 shrink-0" style={{ backgroundColor: "var(--color-border)" }} />
 
           {socialItems.map((item) => {
             const isExternal = item.href.startsWith("http");
+            const isMailto   = item.href.startsWith("mailto:");
             return (
               <a
                 key={item.id}
@@ -306,16 +302,26 @@ export function FloatingDock() {
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
                 aria-label={
-                  isExternal
-                    ? `${item.label} — opens in new tab`
-                    : `${item.label} — ${item.subtitle ?? ""}`
+                  item.id === "email"
+                    ? "Send me an email via Gmail — opens in new tab"
+                    : isMailto
+                      ? "Send me an email"
+                      : isExternal
+                        ? `${item.label} — opens in new tab`
+                        : item.label
                 }
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#94A3B8] transition-colors active:bg-white/10 active:text-[#F8FAFC]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl transition-colors"
+                style={{ color: "var(--color-text-muted)" }}
               >
                 {renderDockIcon(item.icon, "h-[18px] w-[18px]")}
               </a>
             );
           })}
+
+          <Separator orientation="vertical" className="mx-1 h-5 shrink-0" style={{ backgroundColor: "var(--color-border)" }} />
+          <div className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center">
+            <ThemeToggle size="sm" />
+          </div>
         </div>
       </nav>
     </TooltipProvider>

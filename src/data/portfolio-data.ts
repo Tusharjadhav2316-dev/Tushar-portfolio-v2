@@ -9,6 +9,12 @@ import type {
   SkillGroup,
 } from "@/types/portfolio";
 
+export const GMAIL_COMPOSE_URL =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=tushar.jadhav2316%40gmail.com&su=Portfolio%20Inquiry";
+
+export const MAILTO_URL =
+  "mailto:tushar.jadhav2316@gmail.com?subject=Portfolio%20Inquiry";
+
 export const PROFILE: ProfileData = {
   name: "Tushar Jadhav",
   initials: "TJ",
@@ -16,18 +22,18 @@ export const PROFILE: ProfileData = {
   subheadline:
     "Final-Year B.Tech Computer Science & Engineering · Pune, Maharashtra, India",
   shortIntro:
-    "I am a final-year Computer Science student building practical full-stack web applications and AI-powered products across TypeScript, React/Next.js, Python FastAPI, and agentic AI workflows.",
+    "I am a Computer Science and Engineering student building practical full-stack web applications and AI-powered products across TypeScript, React/Next.js, Python FastAPI, and agentic AI workflows.",
   availability:
-    "Open to full-time and internship opportunities in Full-Stack Development, Software Engineering, AI/GenAI Engineering, and Associate Product roles starting mid-2027.",
+    "Open to software engineering, full-stack, AI/GenAI, and associate product opportunities where I can build reliable user-facing products and backend systems.",
   location: "Pune, Maharashtra, India",
-  expectedGraduation: "August 2027",
+  expectedGraduation: "April 2027",
   email: "tushar.jadhav2316@gmail.com",
-  hasPortrait: false,
+  hasPortrait: true,
+  portraitUrl: "/images/portrait.jpg",
   hasResume: false,
+  resumeUrl: "/resume/Tushar_Jadhav_Resume.pdf",
   aboutParagraphs: [
-    "I am a final-year B.Tech Computer Science and Engineering student at Nutan College of Engineering & Research, Pune, focused on building end-to-end software products. My work spans TypeScript and React/Next.js frontends paired with asynchronous Python FastAPI backends, relational and vector databases, and applied AI integrations.",
-    "Across every project, I aim to start from the user problem before choosing the architecture. Whether separating deterministic rule-based ATS scoring from AI suggestions in HireLens AI, grounding health guidance in WHO/EPA telemetry in AirSense, or designing an offline privacy mode in Swastik, I focus on reliability and product clarity alongside code structure.",
-    "I care about automated testing, clean boundaries between domain and infrastructure logic, and maintainable engineering practices—including exploring Test-Driven Development and clean architecture in ongoing independent work."
+    "I am a B.Tech Computer Science and Engineering student at Nutan College of Engineering & Research, Pune, focused on building practical software products at the intersection of full-stack development and AI.",
   ],
   philosophyQuote:
     "Understand the problem deeply, choose reliable tradeoffs over shortcuts, and ship software people can actually use.",
@@ -45,9 +51,7 @@ export const PROFILE: ProfileData = {
 export const SOCIAL_LINKS = {
   github: "https://github.com/Tusharjadhav2316-dev",
   linkedin: "https://linkedin.com/in/tushar-jadhav-2316tj",
-  codechef: "https://www.codechef.com/users/tusharj111",
-  hackerrank: "https://www.hackerrank.com/profile/tushar_jadhav232",
-  email: "mailto:tushar.jadhav2316@gmail.com",
+  email: GMAIL_COMPOSE_URL,
 };
 
 export const DOCK_ITEMS: DockItem[] = [
@@ -101,22 +105,6 @@ export const DOCK_ITEMS: DockItem[] = [
     label: "LinkedIn",
     subtitle: "tushar-jadhav-2316tj",
     icon: "Linkedin",
-  },
-  {
-    id: "codechef",
-    type: "social",
-    href: SOCIAL_LINKS.codechef,
-    label: "CodeChef",
-    subtitle: "tusharj111",
-    icon: "CodeChef",
-  },
-  {
-    id: "hackerrank",
-    type: "social",
-    href: SOCIAL_LINKS.hackerrank,
-    label: "HackerRank",
-    subtitle: "tushar_jadhav232",
-    icon: "HackerRank",
   },
   {
     id: "email",
@@ -266,145 +254,7 @@ FastAPI + CrewAI Microservice
         "Combining deterministic software rules with generative AI creates far higher user trust than pure prompt wrappers.",
         "Designing around free-tier constraints (Firestore TTLs, client-side PDF parsing) forces practical architectural tradeoffs.",
       ],
-      relatedProjects: ["airsense", "swastik", "diagravix-ai"],
-    },
-  },
-  {
-    slug: "airsense",
-    name: "AirSense",
-    tagline: "Air quality health reasoning assistant grounded in live atmospheric telemetry and WHO/EPA guidelines.",
-    shortDescription:
-      "Production-oriented full-stack assistant transforming real-time Open-Meteo telemetry into personalized, RAG-grounded health guidance across 115 tested backend cases.",
-    category: ["Full-Stack", "AI", "Backend"],
-    status: "completed",
-    statusLabel: "Completed",
-    githubUrl: "https://github.com/Tusharjadhav2316-dev/AirSense",
-    demoUrl: "https://frontend-bice-xi-29.vercel.app/",
-    stack: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "FastAPI",
-      "SQLAlchemy",
-      "PostgreSQL",
-      "ChromaDB",
-      "OpenRouter",
-      "pytest",
-    ],
-    highlights: [
-      "115 pytest tests across 15 backend modules with custom JWT + Google OAuth",
-      "ChromaDB + OpenRouter (Claude) RAG pipeline grounded in WHO/EPA standards with deterministic fallback",
-      "3-location model (dashboard, alert, home) and 5 health profiles powered by live Open-Meteo telemetry",
-    ],
-    featured: true,
-    priority: 2,
-    accentColor: "#4FA8E0",
-    previewSubtitle: "React 19 · FastAPI · ChromaDB RAG · 115 pytest tests",
-    caseStudy: {
-      overview:
-        "AirSense turns raw atmospheric pollutants (PM2.5, PM10, O3, NO2) into personalized, actionable health recommendations tailored to an individual's sensitivity profile and activity context.",
-      problem:
-        "Standard weather and air quality apps display raw index values that do not tell someone with asthma, an elderly adult, or an outdoor worker what concrete precautions to take.",
-      targetUsers: [
-        "Individuals with respiratory sensitivities (e.g., asthma), children, and older adults",
-        "Outdoor workers and commuters monitoring air quality across multiple locations",
-      ],
-      goals: [
-        "Ensure strict telemetry integrity using real Open-Meteo coordinate data with zero mocked readings",
-        "Prevent AI hallucinations in health advice by grounding responses in WHO/EPA standards",
-        "Maintain reliable guidance via deterministic fallback even if the LLM layer is unavailable",
-      ],
-      solution:
-        "Engineered a React 19 + TanStack Query SPA connected to a FastAPI REST backend with SQLAlchemy ORM (PostgreSQL in production, SQLite in development), custom HS256 JWT + Google OAuth authentication, and a ChromaDB RAG pipeline backed by deterministic fallback rules.",
-      myContribution:
-        "Built the full-stack application independently—frontend dashboard, FastAPI API layer, authentication, SQLAlchemy models, RAG retrieval pipeline, and the 115-test pytest suite.",
-      architectureSummary:
-        "The React 19 + Vite frontend queries the FastAPI backend via TanStack React Query. FastAPI fetches real-time atmospheric telemetry from Open-Meteo, persists user locations and profiles in PostgreSQL/SQLite via SQLAlchemy, and synthesizes guidance using ChromaDB + OpenRouter (Claude) with a deterministic rules fallback.",
-      architectureDiagram: `React 19 + Vite SPA (TanStack React Query)
-  ├── 3-Location Model: Dashboard / Alert / Home
-  └── 5 Health Profiles + 4 Activity Contexts
-          │
-          ▼
-FastAPI REST Backend
-  ├── Auth: Custom HS256 JWT + Google OAuth ID Token Verification
-  ├── ORM: SQLAlchemy (PostgreSQL prod / SQLite dev)
-  ├── Telemetry: Open-Meteo Live Coordinate API
-  ├── AI Layer: ChromaDB Vector Store + OpenRouter (Claude)
-  └── Reliability: Deterministic WHO/EPA Fallback Engine
-          │
-          ▼
-Test Suite: 115 pytest tests across 15 modules`,
-      techStack: [
-        { name: "React 19, TypeScript & Vite", purpose: "Responsive atmospheric dashboard SPA" },
-        { name: "TanStack React Query", purpose: "Server state caching and synchronization" },
-        { name: "FastAPI & SQLAlchemy", purpose: "REST backend with environment-aware PostgreSQL/SQLite ORM" },
-        { name: "ChromaDB & OpenRouter (Claude)", purpose: "RAG pipeline grounded in WHO/EPA documentation" },
-        { name: "Open-Meteo API", purpose: "Live coordinate-based atmospheric telemetry" },
-        { name: "JWT & Google OAuth", purpose: "Authentication and user profile protection" },
-        { name: "pytest", purpose: "115 automated tests across 15 backend modules" },
-      ],
-      keyDecisions: [
-        {
-          decision: "Strict telemetry integrity with zero mock atmospheric data",
-          rationale:
-            "Health-adjacent tools lose credibility if simulated data masquerades as live readings; all measurements come directly from Open-Meteo coordinates.",
-        },
-        {
-          decision: "WHO/EPA-grounded RAG with deterministic fallback",
-          rationale:
-            "Grounding minimizes medical hallucination, while a deterministic fallback guarantees users still receive safe guidance if the external LLM endpoint fails.",
-        },
-        {
-          decision: "Three decoupled location slots (dashboard, alert, home)",
-          rationale:
-            "Users monitor different contexts simultaneously—checking current commute conditions without overwriting saved home alert thresholds.",
-        },
-      ],
-      features: [
-        {
-          name: "Personalized Health & Activity Profiles",
-          description: "Adapts guidance across 5 health profiles and 4 activity contexts.",
-          implemented: true,
-        },
-        {
-          name: "Multi-Location Monitoring & Threshold Alerts",
-          description: "Independent dashboard, alert, and home location tracking.",
-          implemented: true,
-        },
-        {
-          name: "Grounded AI & Fallback Engine",
-          description: "ChromaDB vector retrieval with WHO/EPA guidelines and rule-based fallback.",
-          implemented: true,
-        },
-        {
-          name: "Authentication & Persistence",
-          description: "Custom HS256 JWT + Google OAuth with SQLAlchemy persistence.",
-          implemented: true,
-        },
-      ],
-      testing:
-        "Verified with 115 pytest tests across 15 modules covering authentication, telemetry validation, RAG fallback behavior, and API endpoints.",
-      challenges: [
-        {
-          challenge: "Keeping health recommendations accurate during AI provider outages or rate limits",
-          solution:
-            "Implemented a deterministic WHO/EPA threshold engine that seamlessly takes over whenever RAG/LLM generation is unavailable.",
-        },
-        {
-          challenge: "Managing production vs. local database parity",
-          solution:
-            "Configured SQLAlchemy ORM with environment-aware connection handling across PostgreSQL in production and SQLite locally.",
-        },
-      ],
-      results: [
-        "115 pytest tests passing across 15 backend modules.",
-        "Live frontend deployed at frontend-bice-xi-29.vercel.app.",
-      ],
-      whatILearned: [
-        "Building deterministic fallbacks around LLM features is essential for reliability in health or safety contexts.",
-        "Comprehensive modular pytest suites significantly accelerate refactoring confidence.",
-      ],
-      relatedProjects: ["hirelens-ai", "swastik", "diagravix-ai"],
+    relatedProjects: ["swastik", "airsense", "diagravix-ai"],
     },
   },
   {
@@ -435,7 +285,7 @@ Test Suite: 115 pytest tests across 15 modules`,
       "Offline-first IndexedDB cache and strict Privacy Mode blocking outbound network calls",
     ],
     featured: true,
-    priority: 3,
+    priority: 2,
     accentColor: "#60A5FA",
     previewSubtitle: "Next.js · FastMCP · Groq · Sarvam AI · IndexedDB",
     caseStudy: {
@@ -563,7 +413,7 @@ Groq LLaMA Reasoning Layer`,
       "5-stage visual audit trace (Raw → Grayscale → Edge → Contour → Annotated Result)",
     ],
     featured: true,
-    priority: 4,
+    priority: 3,
     accentColor: "#F59E0B",
     previewSubtitle: "Python · OpenCV · Streamlit · TE AI Cup 2026 (3rd Place)",
     caseStudy: {
@@ -670,6 +520,144 @@ Audit Outputs: outputs/results.json + 5-Stage Visual Audit Trace`,
         ],
         mentors: ["Vinay Kumar", "Jens Huckle", "Mrunmayee Phadke"],
       },
+    },
+  },
+  {
+    slug: "airsense",
+    name: "AirSense",
+    tagline: "Air quality health reasoning assistant grounded in live atmospheric telemetry and WHO/EPA guidelines.",
+    shortDescription:
+      "Production-oriented full-stack assistant transforming real-time Open-Meteo telemetry into personalized, RAG-grounded health guidance across 115 tested backend cases.",
+    category: ["Full-Stack", "AI", "Backend"],
+    status: "completed",
+    statusLabel: "Completed",
+    githubUrl: "https://github.com/Tusharjadhav2316-dev/AirSense",
+    demoUrl: "https://frontend-bice-xi-29.vercel.app/",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "ChromaDB",
+      "OpenRouter",
+      "pytest",
+    ],
+    highlights: [
+      "115 pytest tests across 15 backend modules with custom JWT + Google OAuth",
+      "ChromaDB + OpenRouter (Claude) RAG pipeline grounded in WHO/EPA standards with deterministic fallback",
+      "3-location model (dashboard, alert, home) and 5 health profiles powered by live Open-Meteo telemetry",
+    ],
+    featured: true,
+    priority: 4,
+    accentColor: "#4FA8E0",
+    previewSubtitle: "React 19 · FastAPI · ChromaDB RAG · 115 pytest tests",
+    caseStudy: {
+      overview:
+        "AirSense turns raw atmospheric pollutants (PM2.5, PM10, O3, NO2) into personalized, actionable health recommendations tailored to an individual's sensitivity profile and activity context.",
+      problem:
+        "Standard weather and air quality apps display raw index values that do not tell someone with asthma, an elderly adult, or an outdoor worker what concrete precautions to take.",
+      targetUsers: [
+        "Individuals with respiratory sensitivities (e.g., asthma), children, and older adults",
+        "Outdoor workers and commuters monitoring air quality across multiple locations",
+      ],
+      goals: [
+        "Ensure strict telemetry integrity using real Open-Meteo coordinate data with zero mocked readings",
+        "Prevent AI hallucinations in health advice by grounding responses in WHO/EPA standards",
+        "Maintain reliable guidance via deterministic fallback even if the LLM layer is unavailable",
+      ],
+      solution:
+        "Engineered a React 19 + TanStack Query SPA connected to a FastAPI REST backend with SQLAlchemy ORM (PostgreSQL in production, SQLite in development), custom HS256 JWT + Google OAuth authentication, and a ChromaDB RAG pipeline backed by deterministic fallback rules.",
+      myContribution:
+        "Built the full-stack application independently—frontend dashboard, FastAPI API layer, authentication, SQLAlchemy models, RAG retrieval pipeline, and the 115-test pytest suite.",
+      architectureSummary:
+        "The React 19 + Vite frontend queries the FastAPI backend via TanStack React Query. FastAPI fetches real-time atmospheric telemetry from Open-Meteo, persists user locations and profiles in PostgreSQL/SQLite via SQLAlchemy, and synthesizes guidance using ChromaDB + OpenRouter (Claude) with a deterministic rules fallback.",
+      architectureDiagram: `React 19 + Vite SPA (TanStack React Query)
+  ├── 3-Location Model: Dashboard / Alert / Home
+  └── 5 Health Profiles + 4 Activity Contexts
+          │
+          ▼
+FastAPI REST Backend
+  ├── Auth: Custom HS256 JWT + Google OAuth ID Token Verification
+  ├── ORM: SQLAlchemy (PostgreSQL prod / SQLite dev)
+  ├── Telemetry: Open-Meteo Live Coordinate API
+  ├── AI Layer: ChromaDB Vector Store + OpenRouter (Claude)
+  └── Reliability: Deterministic WHO/EPA Fallback Engine
+          │
+          ▼
+Test Suite: 115 pytest tests across 15 modules`,
+      techStack: [
+        { name: "React 19, TypeScript & Vite", purpose: "Responsive atmospheric dashboard SPA" },
+        { name: "TanStack React Query", purpose: "Server state caching and synchronization" },
+        { name: "FastAPI & SQLAlchemy", purpose: "REST backend with environment-aware PostgreSQL/SQLite ORM" },
+        { name: "ChromaDB & OpenRouter (Claude)", purpose: "RAG pipeline grounded in WHO/EPA documentation" },
+        { name: "Open-Meteo API", purpose: "Live coordinate-based atmospheric telemetry" },
+        { name: "JWT & Google OAuth", purpose: "Authentication and user profile protection" },
+        { name: "pytest", purpose: "115 automated tests across 15 backend modules" },
+      ],
+      keyDecisions: [
+        {
+          decision: "Strict telemetry integrity with zero mock atmospheric data",
+          rationale:
+            "Health-adjacent tools lose credibility if simulated data masquerades as live readings; all measurements come directly from Open-Meteo coordinates.",
+        },
+        {
+          decision: "WHO/EPA-grounded RAG with deterministic fallback",
+          rationale:
+            "Grounding minimizes medical hallucination, while a deterministic fallback guarantees users still receive safe guidance if the external LLM endpoint fails.",
+        },
+        {
+          decision: "Three decoupled location slots (dashboard, alert, home)",
+          rationale:
+            "Users monitor different contexts simultaneously—checking current commute conditions without overwriting saved home alert thresholds.",
+        },
+      ],
+      features: [
+        {
+          name: "Personalized Health & Activity Profiles",
+          description: "Adapts guidance across 5 health profiles and 4 activity contexts.",
+          implemented: true,
+        },
+        {
+          name: "Multi-Location Monitoring & Threshold Alerts",
+          description: "Independent dashboard, alert, and home location tracking.",
+          implemented: true,
+        },
+        {
+          name: "Grounded AI & Fallback Engine",
+          description: "ChromaDB vector retrieval with WHO/EPA guidelines and rule-based fallback.",
+          implemented: true,
+        },
+        {
+          name: "Authentication & Persistence",
+          description: "Custom HS256 JWT + Google OAuth with SQLAlchemy persistence.",
+          implemented: true,
+        },
+      ],
+      testing:
+        "Verified with 115 pytest tests across 15 modules covering authentication, telemetry validation, RAG fallback behavior, and API endpoints.",
+      challenges: [
+        {
+          challenge: "Keeping health recommendations accurate during AI provider outages or rate limits",
+          solution:
+            "Implemented a deterministic WHO/EPA threshold engine that seamlessly takes over whenever RAG/LLM generation is unavailable.",
+        },
+        {
+          challenge: "Managing production vs. local database parity",
+          solution:
+            "Configured SQLAlchemy ORM with environment-aware connection handling across PostgreSQL in production and SQLite locally.",
+        },
+      ],
+      results: [
+        "115 pytest tests passing across 15 backend modules.",
+        "Live frontend deployed at frontend-bice-xi-29.vercel.app.",
+      ],
+      whatILearned: [
+        "Building deterministic fallbacks around LLM features is essential for reliability in health or safety contexts.",
+        "Comprehensive modular pytest suites significantly accelerate refactoring confidence.",
+      ],
+      relatedProjects: ["hirelens-ai", "swastik", "diagravix-ai"],
     },
   },
   {
@@ -794,102 +782,217 @@ FastAPI Backend
       relatedProjects: ["hirelens-ai", "swastik", "airsense"],
     },
   },
+  // ─────────────────────────────────────────────────────
+  // EVENTRA — Full-Stack Event Ticket Booking System
+  // ─────────────────────────────────────────────────────
   {
-    slug: "event-management-system",
-    name: "Event Management System",
-    tagline: "Independent software craftsmanship project focused on TDD, domain modelling, and clean architecture.",
+    slug: "eventra",
+    name: "Eventra",
+    tagline: "Full-stack event ticket booking platform with transaction-safe concurrency, clean architecture, and automated testing.",
     shortDescription:
-      "Ongoing independent full-stack project prioritizing Test-Driven Development (Red → Green → Refactor), explicit domain invariants, and maintainable architecture.",
-    category: ["Full-Stack", "Software Craftsmanship"],
-    status: "ongoing",
-    statusLabel: "Ongoing",
+      "Full-stack event discovery and ticket booking platform built with React, FastAPI, and PostgreSQL featuring atomic seat locking, booking price snapshots, and role-based admin controls.",
+    category: ["Full-Stack", "Backend", "Software Craftsmanship"],
+    status: "completed",
+    statusLabel: "Completed",
+    githubUrl: "https://github.com/Tusharjadhav2316-dev/Eventra",
+    demoUrl: "https://eventra-frontend1.vercel.app/",
     stack: [
-      "TDD",
-      "Domain Modelling",
-      "Clean Architecture",
-      "Unit & Integration Testing",
+      "React 18",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL 16",
+      "Argon2 + JWT",
+      "Playwright",
+      "pytest",
     ],
     highlights: [
-      "Independent software engineering project currently in active development",
-      "Red → Green → Refactor test-first workflow with clear domain/infrastructure separation",
-      "Repository URL and verified implementation metrics will be published upon completion",
+      "PostgreSQL row-level locking (SELECT … FOR UPDATE) prevents overselling under concurrent booking attempts",
+      "Booking records persist unit_price and total_price snapshots enforced by DB CHECK constraint",
+      "Automated backend, frontend, and Playwright E2E test suites verified across CI checks",
     ],
-    featured: false,
+    featured: true,
     priority: 6,
     accentColor: "#8B5CF6",
-    previewSubtitle: "Ongoing · Independent Project · TDD & Clean Architecture",
+    previewSubtitle: "React 18 · FastAPI · PostgreSQL 16 · Argon2 · Playwright E2E",
     caseStudy: {
       overview:
-        "Event Management System is an ongoing independent software engineering project designed to practice and demonstrate disciplined software craftsmanship: Test-Driven Development, clean domain modelling, and maintainable separation of concerns.",
+        "Eventra is a full-stack event discovery and ticket booking platform built with React, TypeScript, FastAPI, and PostgreSQL. It demonstrates production-grade engineering: transaction-safe concurrent booking, clean layered architecture, Argon2 password security, role-based authorization, and an automated test suite spanning unit, integration, and Playwright E2E browser tests.",
       problem:
-        "Coordinating events, registrations, attendee tracking, and capacity rules quickly becomes brittle when business invariants are scattered across UI handlers and database queries. This project builds those core workflows from first principles with tests driving the design.",
+        "Event ticketing at scale faces a core concurrency challenge: multiple users attempting to book the last available seats simultaneously can cause overselling, inconsistent inventory, and unreliable booking history. Generic CRUD systems lack the atomic transaction guarantees and clean separation needed to handle this reliably.",
       targetUsers: [
-        "Event organizers managing schedules, attendee registrations, and capacity invariants",
+        "Customers discovering, booking, and managing event tickets online",
+        "Event administrators creating, editing, and managing event inventory and bookings",
       ],
       goals: [
-        "Follow a strict Red → Green → Refactor Test-Driven Development loop",
-        "Model domain entities and business invariants independently from frameworks",
-        "Keep application services, domain rules, and persistence cleanly separated",
+        "Prevent ticket overselling under concurrent load using database-level locking",
+        "Preserve price integrity in booking history regardless of subsequent event edits",
+        "Deliver a clean, role-verified admin interface with safe event deletion",
+        "Verify correctness through comprehensive automated testing at all layers",
       ],
       solution:
-        "In active development as an independent project. Detailed architecture diagrams, verified stack choices, and measured test coverage will be published here once the repository is finalized and inspected.",
+        "Built a React 18 + TypeScript SPA (Vite + React Router DOM 7) backed by a FastAPI REST API with SQLAlchemy 2.0 ORM, PostgreSQL 16, Argon2 password hashing, HS256 JWT authentication, and Alembic migrations. The backend follows a strict Routes → Services → Repositories → Models pattern. All critical mutations use PostgreSQL row-level locking and atomic service transactions.",
       myContribution:
-        "Solo independent project currently under active development.",
+        "Built Eventra as an independent full-stack project. Specific contribution scope and team details are under review — this case study will be updated with confirmed attribution details.",
       architectureSummary:
-        "Structured around clean architecture boundaries separating domain modelling and invariants from application services and infrastructure adapters. Specific implementation details and repository metrics are pending completion.",
+        "The React SPA communicates with the FastAPI backend via authenticated REST JSON. FastAPI routes delegate to service classes that own all business rules and transaction boundaries (commit/rollback). Repository classes encapsulate SQLAlchemy queries including SELECT … FOR UPDATE row locks. PostgreSQL 16 enforces schema constraints including total_price = unit_price * tickets via CHECK constraint.",
+      architectureDiagram: `React 18 SPA (Vite + React Router DOM 7 + Tailwind v4)
+  ├── AuthContext (startup /api/auth/me sync + route guards)
+  ├── Axios API service clients (typed request/response DTOs)
+  ├── Customer pages: Discovery, Event Details, Bookings, Cancellation
+  └── Admin pages: Dashboard, Create/Edit Event, Add Seats, Delete Event
+          │  Bearer JWT + CORS
+          ▼
+FastAPI Backend — Layered Architecture
+  ├── Routes: HTTP parsing & status code mapping only
+  ├── Services: Business rules + atomic transaction boundaries (commit/rollback)
+  ├── Repositories: SQLAlchemy queries + SELECT ... FOR UPDATE row locks
+  └── Models: User / Event / Booking (CHECK total_price = unit_price * tickets)
+          │  SQLAlchemy 2.0
+          ▼
+PostgreSQL 16
+  ├── Row-level locking for booking, seat addition, and cancellation
+  ├── CHECK constraints: non-negative seats, prices, quantity
+  └── Booking price snapshots: unaffected by later event edits`,
       techStack: [
-        { name: "Test-Driven Development", purpose: "Red → Green → Refactor workflow before production code" },
-        { name: "Domain Modelling", purpose: "Explicit representation of entities and capacity invariants" },
-        { name: "Clean Architecture", purpose: "Decoupling core business rules from delivery and storage layers" },
-        { name: "Unit & Integration Testing", purpose: "Automated verification of domain rules and workflows" },
+        { name: "React 18 & TypeScript", purpose: "SPA frontend with typed service clients and route guards" },
+        { name: "Vite 5 & Tailwind CSS v4", purpose: "Fast build tooling and utility-first responsive styling" },
+        { name: "React Router DOM 7", purpose: "Client-side routing with authentication-aware guards" },
+        { name: "FastAPI & Pydantic v2", purpose: "REST API layer with strict request/response validation" },
+        { name: "SQLAlchemy 2.0 & Alembic", purpose: "ORM with async-compatible session management and migrations" },
+        { name: "PostgreSQL 16", purpose: "Relational persistence with row-level locking and CHECK constraints" },
+        { name: "Argon2 (pwdlib) & PyJWT HS256", purpose: "Secure password hashing and stateless JWT authentication" },
+        { name: "pytest + HTTPX + pytest-cov", purpose: "249 backend unit and integration tests at 97% coverage" },
+        { name: "Vitest + React Testing Library", purpose: "106 frontend unit and component tests" },
+        { name: "Playwright Chromium", purpose: "9 E2E journeys across 8 viewport sizes including responsive matrix" },
       ],
       keyDecisions: [
         {
-          decision: "Test-first development over rapid feature scaffolding",
+          decision: "PostgreSQL row-level locking (SELECT … FOR UPDATE) for booking, cancellation, and seat additions",
           rationale:
-            "Writing failing tests before implementation forces clear interfaces, catches edge cases early, and keeps modules decoupled.",
+            "Application-level locks cannot prevent race conditions across separate database connections. Row-level locks ensure only one transaction can mutate a seat count at a time, preventing overselling under concurrent load.",
         },
         {
-          decision: "Explicit domain boundaries",
+          decision: "Booking price snapshots (unit_price, total_price) with DB CHECK constraint",
           rationale:
-            "Keeping business rules separate from framework and persistence code makes behavior easier to reason about and test in isolation.",
+            "Administrators can edit event prices after bookings are confirmed. Storing booking-time prices in the Booking row (enforced by CHECK total_price = unit_price * tickets) ensures historical accuracy regardless of future event updates.",
+        },
+        {
+          decision: "Database-verified role authorization (require_admin) on every admin request",
+          rationale:
+            "JWT payloads carry no trusted role claim. get_current_user() and require_admin() load the user role directly from PostgreSQL on each request, preventing privilege escalation via tampered tokens.",
+        },
+        {
+          decision: "Routes → Services → Repositories → Models layered architecture",
+          rationale:
+            "Keeps HTTP concerns, business logic, data access, and persistence in clearly bounded layers. Services own all transaction boundaries (commit/rollback), making business rules testable in isolation from HTTP status codes or SQLAlchemy sessions.",
+        },
+        {
+          decision: "409 Conflict guard on event deletion when booking history exists",
+          rationale:
+            "Deleting an event with bookings would orphan financial and customer records. The service returns a 409 Conflict with an informative message rather than silently cascading.",
         },
       ],
       features: [
         {
-          name: "Domain-Driven Core & Capacity Invariants",
-          description: "Planned core modelling for events, registrations, and attendee capacity rules.",
-          implemented: false,
+          name: "Event Discovery with Search & Filters",
+          description: "Browse upcoming events with search by name/venue, filter by category, date range, and price bounds. Deterministic chronological ordering with offset pagination.",
+          implemented: true,
         },
         {
-          name: "Red → Green → Refactor Test Suite",
-          description: "Unit and integration test suite being built iteratively alongside implementation.",
-          implemented: false,
+          name: "Atomic Ticket Booking",
+          description: "SELECT … FOR UPDATE row-locking ensures seat inventory is accurate under concurrent bookings. Returns booking-time price snapshots.",
+          implemented: true,
+        },
+        {
+          name: "Booking History & Cancellation",
+          description: "View All/Active/Cancelled booking tabs. Cancel eligible upcoming bookings with server-side ownership, status, and start-time validation — seats restored atomically.",
+          implemented: true,
+        },
+        {
+          name: "Role-Verified Admin Dashboard",
+          description: "Create, edit, delete events (with conflict guard) and add seat inventory. Database-verified admin authorization on every admin API request.",
+          implemented: true,
+        },
+        {
+          name: "Authentication & Security",
+          description: "Argon2 password hashing, HS256 JWT, Google Identity-compatible, role loaded from DB not token.",
+          implemented: true,
+        },
+        {
+          name: "Responsive UI & Accessibility",
+          description: "Tested across 320px–1920px. Skip links, semantic landmarks, dialog focus restoration, Escape dismissal, prefers-reduced-motion support.",
+          implemented: true,
         },
       ],
+      customerCapabilities: [
+        "Register and authenticate with Argon2 password hashing and HS256 JWT sessions",
+        "Browse upcoming events with search by event name or venue and filters for category, date range, and ticket price bounds",
+        "Inspect event details, real-time seat availability, and select ticket quantities before atomic server-side confirmation",
+        "Review booking history across All, Active, and Cancelled filter tabs with preserved booking-time price snapshots",
+        "Cancel eligible upcoming bookings and receive immediate seat inventory restoration",
+      ],
+      adminCapabilities: [
+        "Access role-verified Admin Dashboard showing upcoming events and remaining seat inventory across listings",
+        "Create new event listings with event code, category, venue, date/time, ticket price, and initial seat capacity",
+        "Edit existing event details without mutating historical booking price snapshots",
+        "Add additional seat inventory atomically under row-level database locking",
+        "Delete events guarded by server-side 409 Conflict protection when booking history exists",
+      ],
+      databaseSchemaSummary: [
+        "User model: stores identity, email, Argon2 password hash, and database-authoritative role (customer vs admin)",
+        "Event model: stores event code, title, category, venue, start timestamp, unit ticket price, and available seat count with non-negative CHECK constraints",
+        "Booking model: links user and event, persists ticket quantity, status (CONFIRMED / CANCELLED), and booking-time unit_price & total_price snapshots enforced by CHECK (total_price = unit_price * tickets)",
+        "Alembic migrations manage schema evolution cleanly across environments",
+      ],
+      authSummary: [
+        "Passwords hashed using Argon2 via pwdlib before storage; plaintext passwords are never persisted",
+        "Stateless PyJWT HS256 access tokens authenticate API requests while keeping role claims out of the token payload",
+        "get_current_user() and require_admin() load the user and verify their role directly from PostgreSQL on every protected request",
+        "Frontend AuthContext synchronizes session state via /api/auth/me on startup and protects customer/admin routes",
+      ],
+      transactionSafetyNotes: [
+        "Booking requests open a database transaction in the service layer and acquire a PostgreSQL row-level lock (SELECT … FOR UPDATE) on the target Event row",
+        "Concurrent booking transactions wait for the row lock rather than reading stale available_seats counts, eliminating race conditions and overselling",
+        "After verifying sufficient seats remain, the service decrements available_seats, inserts the Booking with price snapshots, and commits atomically (or rolls back on error)",
+      ],
+      cancellationFlowNotes: [
+        "Server verifies booking ownership against the authenticated user, confirms booking status is active, and checks that the event start time has not passed",
+        "Cancellation acquires a row lock on the associated Event, restores the cancelled ticket count to available_seats, and marks the booking as CANCELLED inside one atomic transaction",
+      ],
       testing:
-        "Ongoing development. Verified test counts and coverage metrics will only be published after the repository is finalized and inspected.",
+        "Backend: 249 pytest tests at 97% coverage (unit + PostgreSQL integration + concurrency). Frontend: 106 Vitest + React Testing Library tests. E2E: 9 Playwright Chromium journeys covering 6 user flows + 8-viewport responsive matrix + keyboard/reduced-motion verification. All CI checks passing on feature/phase-7-frontend branch.",
       challenges: [
         {
-          challenge: "Balancing strict TDD discipline with evolving domain understanding",
+          challenge: "Preventing ticket overselling when multiple users book the last seat simultaneously",
           solution:
-            "Iterating in small, testable slices so refactoring remains safe as domain requirements clarify.",
+            "Used PostgreSQL SELECT … FOR UPDATE row-level locking inside the booking service transaction. Only one transaction can hold the row lock at a time, serializing concurrent seat decrements.",
+        },
+        {
+          challenge: "Keeping booking history accurate when event prices change after booking",
+          solution:
+            "The Booking model stores unit_price and total_price at booking time. A PostgreSQL CHECK constraint (total_price = unit_price * tickets) enforces the relationship at the database layer, independent of application code.",
+        },
+        {
+          challenge: "Securing admin routes without embedding role in JWT",
+          solution:
+            "require_admin() dependency fetches the user's current role from PostgreSQL on every request. No role claim exists in the JWT, eliminating a common privilege-escalation vector.",
         },
       ],
       results: [
-        "Status: Ongoing independent project. Repository URL and verified metrics will be added once published.",
+        "Live frontend deployed at eventra-frontend1.vercel.app.",
+        "GitHub repository: github.com/Tusharjadhav2316-dev/Eventra.",
+        "249 pytest tests at 97% coverage + 106 Vitest tests + 9 Playwright E2E journeys verified.",
+        "All CI checks passing: pytest, Ruff, Alembic, ESLint, TypeScript, Vite build, Playwright.",
       ],
       whatILearned: [
-        "Letting tests drive API shape leads to smaller, cleaner, and more cohesive modules.",
+        "Database-level locks are the correct solution to inventory concurrency problems — application-level logic cannot prevent races across separate DB connections.",
+        "Storing financial snapshots at transaction time and enforcing them with DB constraints is simpler and more reliable than reconstructing prices from related tables.",
+        "Clean layered architecture (Routes → Services → Repositories) makes business logic genuinely testable in isolation.",
       ],
-      relatedProjects: ["airsense", "hirelens-ai"],
-      isOngoingPlaceholder: true,
-      plannedFocusAreas: [
-        "Test-Driven Development (Red → Green → Refactor)",
-        "Domain Modelling & Invariants",
-        "Clean Architecture & Separation of Concerns",
-        "Unit & Integration Testing",
-      ],
+      relatedProjects: ["airsense", "hirelens-ai", "diagravix-ai"],
     },
   },
 ];
@@ -898,16 +1001,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "languages",
     category: "Programming Languages",
-    evidenceLabel: "Demonstrated across repositories",
+    evidenceLabel: "Core languages across full-stack & AI systems",
     skills: ["TypeScript", "Python", "JavaScript", "SQL"],
   },
   {
     id: "frontend",
-    category: "Frontend Development",
-    evidenceLabel: "Demonstrated in production web apps",
+    category: "Frontend Engineering",
+    evidenceLabel: "Production interfaces, routing & state",
     skills: [
       "React",
-      "Next.js (App Router)",
+      "Next.js App Router",
       "Tailwind CSS",
       "Motion",
       "React Flow",
@@ -919,8 +1022,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "backend",
-    category: "Backend Development",
-    evidenceLabel: "Demonstrated in API & service layers",
+    category: "Backend Engineering",
+    evidenceLabel: "API services, MCP servers & authentication",
     skills: [
       "FastAPI",
       "FastMCP",
@@ -932,8 +1035,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "databases",
-    category: "Databases",
-    evidenceLabel: "Demonstrated in full-stack projects",
+    category: "Databases & Storage",
+    evidenceLabel: "Relational, vector, and offline persistence",
     skills: [
       "PostgreSQL",
       "SQLAlchemy",
@@ -945,11 +1048,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "ai-genai",
-    category: "AI & GenAI",
-    evidenceLabel: "Demonstrated in AI & CV systems",
+    category: "AI, GenAI & Computer Vision",
+    evidenceLabel: "Agentic workflows, RAG, speech & OpenCV",
     skills: [
       "CrewAI",
-      "Model Context Protocol (FastMCP)",
+      "Model Context Protocol",
       "RAG Pipelines",
       "OpenRouter",
       "Google Gemini",
@@ -963,7 +1066,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "cloud-deployment",
     category: "Cloud & Deployment",
-    evidenceLabel: "Deployed apps & structured cloud programs",
+    evidenceLabel: "Production hosting & structured cloud training",
     skills: [
       "Vercel",
       "Firebase",
@@ -973,48 +1076,49 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "tools",
-    category: "Tools & Technologies",
-    evidenceLabel: "Used in testing, tooling & workflows",
+    category: "Development Tools & Engineering Practices",
+    evidenceLabel: "Testing, validation, migrations & workflow",
     skills: [
-      "Git & GitHub",
-      "pytest",
+      "Git",
+      "GitHub",
+      "Pytest",
       "Alembic",
       "Zod",
       "Streamlit",
       "pdfjs-dist",
       "docx",
+      "Playwright",
+      "Vitest",
+      "Argon2",
       "Test-Driven Development",
+    ],
+  },
+  {
+    id: "ai-workflow-productivity",
+    category: "AI Coding & Productivity Tools",
+    evidenceLabel: "Modern AI development & collaboration workflow",
+    skills: [
+      "Claude Code",
+      "Google Antigravity",
+      "Google Stitch",
+      "Jira",
+      "Notion AI",
+      "Microsoft Excel",
+    ],
+    subgroups: [
+      {
+        label: "AI Coding & Design Tools",
+        items: ["Claude Code", "Google Antigravity", "Google Stitch"],
+      },
+      {
+        label: "Project Management & Productivity",
+        items: ["Jira", "Notion AI", "Microsoft Excel"],
+      },
     ],
   },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
-  {
-    id: "algotrade-pro",
-    organization: "AlgoTrade-Pro (Team Collaboration)",
-    role: "Backend Contributor — 6 Merged Pull Requests",
-    type: "contribution",
-    period: "2026",
-    location: "Remote · Open Collaboration",
-    summary:
-      "Contributed backend engineering features and tests to a team-maintained algorithmic trading simulator maintained by @Santan-kumar01, merging 6 pull requests (#4, #7, #12, #14, #16, #20).",
-    highlights: [
-      "Implemented atomic BUY and SELL order execution services with row-locking concurrency protection and rollback handling",
-      "Built transaction history and portfolio holdings REST API endpoints",
-      "Integrated asynchronous external asset pricing and WebSocket simulated price streaming",
-      "Added regression and benchmark test suites using pytest",
-    ],
-    stack: [
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy 2.x",
-      "Alembic",
-      "WebSocket",
-      "pytest",
-    ],
-    badge: "Team Contribution",
-    shortOrgCode: "AT",
-  },
   {
     id: "microsoft-elevate-aicte",
     organization: "Microsoft Elevate | AICTE Partnership",
@@ -1022,36 +1126,64 @@ export const EXPERIENCE: ExperienceItem[] = [
     type: "training",
     period: "Jan 2026 – Feb 2026",
     duration: "4 weeks",
-    location: "Virtual",
+    location: "Remote · Structured Learning Program",
     summary:
-      "Completed a 4-week AICTE-partnered virtual training internship program covering Microsoft Azure cloud infrastructure and applied AI/ML fundamentals via Microsoft Learn modules and guided labs.",
+      "Completed a 4-week AICTE-partnered virtual training program covering Microsoft Azure cloud administration and applied AI/ML fundamentals via Microsoft Learn modules and guided labs.",
     highlights: [
       "Completed guided virtual labs in Azure cloud administration and engineering fundamentals",
-      "Studied applied AI & machine learning concepts on Azure",
-      "Earned dual completion certificates: Cloud Administration & Engineering and AI & ML",
+      "Studied applied AI & machine learning concepts on Microsoft Azure",
+      "Completed coursework in Cloud Administration & Engineering and AI & ML",
     ],
     stack: ["Microsoft Azure", "Cloud Administration", "AI & ML Fundamentals"],
-    badge: "Virtual Training Program",
+    badge: "Structured Learning Program",
     shortOrgCode: "MS",
   },
   {
     id: "edunet-ibm-skillsbuild",
-    organization: "Edunet Foundation | IBM SkillsBuild + Azure",
+    organization: "Edunet Foundation | IBM SkillsBuild + Microsoft Azure",
     role: "AI & Cloud Technology Virtual Program",
     type: "training",
     period: "Sep 2025 – Oct 2025",
     duration: "6 weeks",
-    location: "Virtual",
+    location: "Remote · Structured Learning Program",
     summary:
-      "Completed a 6-week structured virtual learning program run by Edunet Foundation in partnership with IBM SkillsBuild and Microsoft Azure, focusing on AI principles, cloud computing, and web development.",
+      "Completed a 6-week structured remote learning program delivered by Edunet Foundation in partnership with IBM SkillsBuild and Microsoft Azure, covering AI principles, cloud computing, and web development.",
     highlights: [
-      "Completed IBM SkillsBuild modules and guided project work in AI and cloud technology",
-      "Covered foundational web development and cloud deployment concepts",
-      "Issued IBM Web Developer certification (NSDC / Skill India)",
+      "Completed IBM SkillsBuild modules and guided project exercises in AI and cloud technology",
+      "Covered foundational web development and cloud deployment workflows",
+      "Completed NSDC / Skill India IBM Web Developer program track",
     ],
     stack: ["IBM Cloud", "AI Concepts", "Web Development"],
-    badge: "Virtual Training Program",
+    badge: "Structured Learning Program",
     shortOrgCode: "ED",
+  },
+  {
+    id: "algotrade-pro",
+    organization: "AlgoTrade-Pro (Team Collaboration)",
+    role: "Backend Trading-Engine Collaboration",
+    type: "contribution",
+    period: "2026",
+    location: "Remote · GitHub Collaboration",
+    repoUrl: "https://github.com/Santan-kumar01/AlgoTrade-Pro",
+    summary:
+      "Collaborated on backend trading-engine engineering for the AlgoTrade-Pro repository, working with FastAPI, SQLAlchemy, PostgreSQL, Pydantic schemas, JWT authentication, and automated Pytest verification.",
+    highlights: [
+      "Contributed to backend API endpoints and trading-engine workflows built on FastAPI and SQLAlchemy",
+      "Worked with PostgreSQL persistence, Pydantic request/response validation, and JWT authentication",
+      "Collaborated using HTTPX and Pytest test suites in a shared GitHub codebase",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Pydantic",
+      "JWT",
+      "HTTPX",
+      "Pytest",
+    ],
+    badge: "Team Collaboration",
+    shortOrgCode: "AT",
   },
 ];
 
@@ -1097,9 +1229,10 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 export const EDUCATION: EducationItem = {
   institution: "Nutan College of Engineering & Research (NCER)",
   shortName: "NCER",
-  degree: "B.Tech in Computer Science and Engineering",
-  period: "2023 – August 2027 (Expected)",
-  expectedGraduation: "August 2027",
+  degree: "B.Tech — Computer Science and Engineering",
+  cgpa: "7.22 / 10",
+  period: "2023 – April 2027 (Expected)",
+  expectedGraduation: "April 2027",
   location: "Pune, Maharashtra, India",
   status: "Final-Year Student",
   highlights: [
@@ -1110,6 +1243,18 @@ export const EDUCATION: EducationItem = {
 };
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "aspire-leaders",
+    title: "Aspire Leaders Program",
+    issuer: "Aspire Institute",
+    program: "Leadership Development Program",
+    date: "2026",
+    category: "Leadership & Professional Development",
+    notes:
+      "Competitive leadership development program for emerging-market students. Aspire Institute is a Boston-based nonprofit with connections to Harvard's Ash Center for Democratic Governance.",
+    shortIssuerCode: "AL",
+    relevance: "high",
+  },
   {
     id: "ms-cloud-admin",
     title: "Cloud Administration & Engineering",

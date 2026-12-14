@@ -1,5 +1,5 @@
-import React from "react";
 import { cn } from "@/lib/utils";
+import React from "react";
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -7,31 +7,42 @@ interface BadgeProps {
   className?: string;
 }
 
-const VARIANT_CLASSES: Record<NonNullable<BadgeProps["variant"]>, string> = {
-  default:
-    "border-white/[0.08] bg-[#111827] text-[#94A3B8]",
-  accent:
-    "border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#60A5FA]",
-  success:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  ongoing:
-    "border-violet-500/30 bg-violet-500/10 text-violet-300",
-  team:
-    "border-amber-500/30 bg-amber-500/10 text-amber-300",
-};
+export function Badge({ children, variant = "default", className }: BadgeProps) {
+  const styles: Record<NonNullable<BadgeProps["variant"]>, React.CSSProperties> = {
+    default: {
+      border: "1px solid var(--color-border)",
+      backgroundColor: "var(--color-bg-card)",
+      color: "var(--color-text-secondary)",
+    },
+    accent: {
+      border: "1px solid var(--color-accent-border)",
+      backgroundColor: "var(--color-accent-glow)",
+      color: "var(--color-accent)",
+    },
+    success: {
+      border: "1px solid var(--color-status-success-border)",
+      backgroundColor: "var(--color-status-success-bg)",
+      color: "var(--color-status-success)",
+    },
+    ongoing: {
+      border: "1px solid var(--color-status-ongoing-border)",
+      backgroundColor: "var(--color-status-ongoing-bg)",
+      color: "var(--color-status-ongoing)",
+    },
+    team: {
+      border: "1px solid var(--color-status-warning-border)",
+      backgroundColor: "var(--color-status-warning-bg)",
+      color: "var(--color-status-warning)",
+    },
+  };
 
-export function Badge({
-  children,
-  variant = "default",
-  className,
-}: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium tracking-wide",
-        VARIANT_CLASSES[variant],
+        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium tracking-wide",
         className
       )}
+      style={styles[variant]}
     >
       {children}
     </span>
